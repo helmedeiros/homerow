@@ -1,6 +1,7 @@
 package content_test
 
 import (
+	"slices"
 	"strings"
 	"testing"
 
@@ -101,4 +102,21 @@ func TestGoConcurrency(t *testing.T) {
 	teaches(t, map[int]string{
 		235: "ch <- i", 236: "case <-ctx.Done():",
 	})
+}
+
+func TestGoTestsAndGenerics(t *testing.T) {
+	teaches(t, map[int]string{
+		237: "t.Run(tt.in, func(t *testing.T) {", 238: "func Max[T cmp.Ordered](a, b T) T {",
+	})
+}
+
+func TestGoEndsWithKeywordBalloonsAndDynamicPractice(t *testing.T) {
+	play, _, _ := content.Course().Lesson(239)
+	if play.Kind != curriculum.Play || play.Game != curriculum.BalloonWords || !slices.Contains(play.Vocabulary, "defer") {
+		t.Fatalf("lesson 239 = %v %v %v", play.Kind, play.Game, play.Vocabulary)
+	}
+	dynamic, m, _ := content.Course().Lesson(240)
+	if dynamic.Kind != curriculum.Dynamic || m.Title != "Go" || m.Lessons[len(m.Lessons)-1].Number != 240 {
+		t.Fatalf("lesson 240 = %v in %q", dynamic.Kind, m.Title)
+	}
 }

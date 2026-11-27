@@ -9,7 +9,7 @@ import (
 	"github.com/helmedeiros/homerow/internal/domain/curriculum"
 )
 
-const separators = " \t"
+const separators = " \t\n"
 
 func shownKeys(l curriculum.Lesson, seed uint64) string {
 	shown := string(l.Keys)

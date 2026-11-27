@@ -104,7 +104,25 @@ func goLessons() []curriculum.Lesson {
 			"select {\ncase v := <-results:\n\treturn v, nil\ncase <-ctx.Done():\n\treturn 0, ctx.Err()\n}",
 			"mu.Lock()\ndefer mu.Unlock()",
 		),
+		code(237, "Table-driven tests",
+			"A table-driven test lists its cases as a slice of structs and runs each one with t.Run, so a new case is one more line and a failure names its case.",
+			"tests := []struct {\n\tin   string\n\twant int\n}{\n\t{\"fj\", 2},\n\t{\"\", 0},\n}",
+			"for _, tt := range tests {\n\tt.Run(tt.in, func(t *testing.T) {\n\t\tif got := count(tt.in); got != tt.want {\n\t\t\tt.Errorf(\"got %d\", got)\n\t\t}\n\t})\n}",
+		),
+		code(238, "Generics",
+			"Type parameters let one function work for many types. A constraint such as cmp.Ordered or any says which operations the type must support.",
+			"func Max[T cmp.Ordered](a, b T) T {\n\tif a > b {\n\t\treturn a\n\t}\n\treturn b\n}",
+			"func Map[T, U any](xs []T, f func(T) U) []U {\n\tys := make([]U, len(xs))\n\tfor i, x := range xs {\n\t\tys[i] = f(x)\n\t}\n\treturn ys\n}",
+		),
+		vocabulary(balloons(239, "Play: Go keywords", ""), goWords...),
+		{Number: 240, Title: "Dynamic practice", Kind: curriculum.Dynamic, Keys: []rune(allMarks), GoalWPM: codeGoal},
 	}
+}
+
+var goWords = []string{
+	"func", "return", "if", "else", "for", "range", "go", "chan", "select",
+	"defer", "struct", "interface", "map", "type", "var", "const", "switch",
+	"case", "package", "import", "nil", "err", "error", ":=", "!=", "<-", "[]byte",
 }
 
 var goPages = []string{
@@ -118,6 +136,12 @@ func code(number int, title, note string, snippets ...string) curriculum.Lesson 
 		Number: number, Title: title, Kind: curriculum.Code,
 		Pages: []string{note}, Snippets: snippets, Keys: codeKeys(snippets), GoalWPM: codeGoal,
 	}
+}
+
+func vocabulary(l curriculum.Lesson, words ...string) curriculum.Lesson {
+	l.Vocabulary = words
+	l.Keys = codeKeys(words)
+	return l
 }
 
 func introducing(keys string, l curriculum.Lesson) curriculum.Lesson {
