@@ -7,7 +7,7 @@ pair at a time, you drill them, review them, race the clock with them, and play
 a short game before moving on. Every exercise is scored on accuracy and speed
 and earns up to five stars.
 
-The course has 218 lessons in seven modules. `homerow lessons` lists every
+The course has 240 lessons in eight modules. `homerow lessons` lists every
 lesson with your stars, grouped by module.
 
 | Module      | Lessons | Keys                                  |
@@ -19,6 +19,7 @@ lesson with your stars, grouped by module.
 | Numbers     | 143–157 | `1` to `0`                            |
 | Symbols     | 158–187 | `! @ # $ % ^ & * ( )`                 |
 | Punctuation | 188–218 | `` - ' [ ] = \ _ + { } " \| < > ` ~ `` |
+| Go          | 219–240 | enter, and real Go code                |
 
 ![Meeting the f and j keys](docs/demo/new-keys.gif)
 
@@ -83,12 +84,16 @@ homerow --data FILE ...  # use another progress file
 | Hand drill| keys for one hand only                                              |
 | Travel    | reach from a home key to its neighbours and back, e.g. `juj jmj jhj` |
 | Tab       | pairs of words split by a tab, shown as `→`                         |
+| Code      | a note on one pattern, then the code to type exactly as written     |
 | Dynamic   | a drill weighted towards the keys you miss most                     |
 | Play      | a short game over the keys you know                                 |
 
 Capitals come with the shift key of the other hand, and the hands show both
 fingers. Numbers are mixed with words, and symbols sit where they are usually
 typed: `$47`, `40%`, `@name`, `wow!`.
+
+In code lessons `enter` ends each line, shown as `↵`. The indentation on the
+next line is typed for you, as an editor would do.
 
 ### Games
 
