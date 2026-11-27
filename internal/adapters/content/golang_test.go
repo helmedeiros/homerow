@@ -83,3 +83,10 @@ func TestGoErrors(t *testing.T) {
 		225: "if err != nil {", 226: "%w", 227: "errors.Is(err, ErrNotFound)", 228: "os.ReadFile",
 	})
 }
+
+func TestGoTypes(t *testing.T) {
+	teaches(t, map[int]string{
+		229: "type Lesson struct {", 230: "func (l Lesson) Name() string {",
+		231: "func (c *Counter) Add(d int) {", 232: "type Store interface {",
+	})
+}
