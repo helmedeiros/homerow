@@ -94,6 +94,16 @@ func goLessons() []curriculum.Lesson {
 			"n, ok := seen['f']\nif !ok {\n\treturn 0\n}",
 			"delete(seen, 'f')",
 		),
+		code(235, "Goroutines and channels",
+			"go runs a function in its own goroutine. Goroutines talk over channels: send with ch <- v, receive with <-ch, and close the channel when no more values come.",
+			"ch := make(chan int)\ngo func() {\n\tdefer close(ch)\n\tfor i := range 3 {\n\t\tch <- i\n\t}\n}()",
+			"for v := range ch {\n\tfmt.Println(v)\n}",
+		),
+		code(236, "select and defer",
+			"select waits on several channel operations and runs the first one that is ready. defer runs a call when the function returns, so cleanup sits next to setup.",
+			"select {\ncase v := <-results:\n\treturn v, nil\ncase <-ctx.Done():\n\treturn 0, ctx.Err()\n}",
+			"mu.Lock()\ndefer mu.Unlock()",
+		),
 	}
 }
 

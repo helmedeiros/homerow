@@ -96,3 +96,9 @@ func TestGoSlicesAndMaps(t *testing.T) {
 		233: "append(xs, 1, 2, 3)", 234: "n, ok := seen['f']",
 	})
 }
+
+func TestGoConcurrency(t *testing.T) {
+	teaches(t, map[int]string{
+		235: "ch <- i", 236: "case <-ctx.Done():",
+	})
+}
