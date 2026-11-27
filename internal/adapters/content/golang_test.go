@@ -90,3 +90,9 @@ func TestGoTypes(t *testing.T) {
 		231: "func (c *Counter) Add(d int) {", 232: "type Store interface {",
 	})
 }
+
+func TestGoSlicesAndMaps(t *testing.T) {
+	teaches(t, map[int]string{
+		233: "append(xs, 1, 2, 3)", 234: "n, ok := seen['f']",
+	})
+}

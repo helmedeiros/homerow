@@ -82,6 +82,18 @@ func goLessons() []curriculum.Lesson {
 			"type Store interface {\n\tLoad() (Board, error)\n\tSave(b Board) error\n}",
 			"func reset(s Store) error {\n\treturn s.Save(Board{})\n}",
 		),
+		code(233, "Slices",
+			"A slice is a view over an array that grows with append. Give make a capacity when you know the size, and range over a slice for each index and value.",
+			"xs := make([]int, 0, 8)\nxs = append(xs, 1, 2, 3)",
+			"for i, x := range xs {\n\tfmt.Println(i, x)\n}",
+			"head, tail := xs[0], xs[1:]",
+		),
+		code(234, "Maps",
+			"A map stores values by key. Reading a missing key gives the zero value, so use the comma ok form when you need to know whether the key is there.",
+			"seen := map[rune]int{}\nfor _, r := range text {\n\tseen[r]++\n}",
+			"n, ok := seen['f']\nif !ok {\n\treturn 0\n}",
+			"delete(seen, 'f')",
+		),
 	}
 }
 
