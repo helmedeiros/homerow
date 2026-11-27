@@ -230,6 +230,25 @@ func TestPlayingTheWholePunctuationModule(t *testing.T) {
 	}
 }
 
+func TestPlayingTheWholeGoModule(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "progress.json")
+	golang := content.Go()
+
+	h := newHarnessWith(t, filestore.New(path))
+	for range golang.Number - 1 {
+		h.send(special(tea.KeyRight))
+	}
+	h.playModule(golang)
+
+	reopened := newHarnessWith(t, filestore.New(path))
+	if view, want := reopened.showModule(golang), moduleHeader(golang); !strings.Contains(view, want) {
+		t.Fatalf("want %q after reopening:\n%s", want, view)
+	}
+	if view := reopened.showModule(content.Punctuation()); !strings.Contains(view, "Module 7 · Punctuation  0% · 0 stars") {
+		t.Fatalf("punctuation should be untouched:\n%s", view)
+	}
+}
+
 func TestWalkingTheWholeCourseAndReopeningTheProgressFile(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "progress.json")
 	course := content.Course()
