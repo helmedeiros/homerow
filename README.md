@@ -7,7 +7,7 @@ pair at a time, you drill them, review them, race the clock with them, and play
 a short game before moving on. Every exercise is scored on accuracy and speed
 and earns up to five stars.
 
-The course has 240 lessons in eight modules. `homerow lessons` lists every
+The course has 258 lessons in nine modules. `homerow lessons` lists every
 lesson with your stars, grouped by module.
 
 | Module      | Lessons | Keys                                  |
@@ -20,6 +20,7 @@ lesson with your stars, grouped by module.
 | Symbols     | 158–187 | `! @ # $ % ^ & * ( )`                 |
 | Punctuation | 188–218 | `` - ' [ ] = \ _ + { } " \| < > ` ~ `` |
 | Go          | 219–240 | enter, and real Go code                |
+| Shell       | 241–258 | real shell commands and scripts        |
 
 ![Meeting the f and j keys](docs/demo/new-keys.gif)
 
