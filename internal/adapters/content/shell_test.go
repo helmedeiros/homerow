@@ -33,3 +33,17 @@ func TestShellTestsLoopsAndFunctions(t *testing.T) {
 		251: "if [[ -f go.mod ]]; then", 252: "for f in *.go; do", 253: "while IFS= read -r line; do", 254: `local name="$1"`,
 	})
 }
+
+func TestShellFindXargsAndGitThenPlayAndDynamic(t *testing.T) {
+	teaches(t, map[int]string{
+		255: "-print0 | xargs -0", 256: "git switch -c",
+	})
+	play, _, _ := content.Course().Lesson(257)
+	if play.Kind != curriculum.Play || play.Game != curriculum.BalloonWords || len(play.Vocabulary) == 0 {
+		t.Fatalf("lesson 257 = %v %v %v", play.Kind, play.Game, play.Vocabulary)
+	}
+	dynamic, m, _ := content.Course().Lesson(258)
+	if dynamic.Kind != curriculum.Dynamic || m.Title != "Shell" || m.Lessons[len(m.Lessons)-1].Number != 258 {
+		t.Fatalf("lesson 258 = %v in %q", dynamic.Kind, m.Title)
+	}
+}

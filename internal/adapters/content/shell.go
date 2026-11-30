@@ -74,7 +74,27 @@ func shellLessons() []curriculum.Lesson {
 			"greet() {\n  local name=\"$1\"\n  echo \"hello $name\"\n}",
 			"die() {\n  echo \"$*\" >&2\n  exit 1\n}",
 		),
+		code(255, "find and xargs",
+			"find lists the files that match a test, and xargs turns its input into arguments. -print0 with -0 keeps file names with spaces safe.",
+			"find . -name \"*.go\" -newer go.mod",
+			"find . -name \"*.log\" -print0 | xargs -0 rm",
+		),
+		code(256, "git one-liners",
+			"A few git commands you will type every day. Short flags and clear messages keep the history easy to read and easy to search.",
+			"git switch -c fix-typo",
+			"git add -p && git commit -m \"fix: typo\"",
+			"git log --oneline --graph -10",
+			"git diff --stat main...",
+		),
+		vocabulary(balloons(257, "Play: shell words", ""), shellWords...),
+		{Number: 258, Title: "Dynamic practice", Kind: curriculum.Dynamic, Keys: []rune(allMarks), GoalWPM: codeGoal},
 	}
+}
+
+var shellWords = []string{
+	"echo", "grep", "sort", "uniq", "find", "xargs", "git", "cd", "ls", "cat",
+	"sed", "awk", "if", "then", "fi", "for", "do", "done", "while", "local",
+	"$HOME", "\"$1\"", "|", "&&", "||", ">>", "2>&1", "$(date)",
 }
 
 var shellPages = []string{
