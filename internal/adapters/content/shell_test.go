@@ -27,3 +27,9 @@ func TestShellPipesRedirectsAndSubstitution(t *testing.T) {
 		247: "| uniq -c |", 248: "> test.log 2>&1", 249: `"$(date +%F)"`, 250: `>> report.txt`,
 	})
 }
+
+func TestShellTestsLoopsAndFunctions(t *testing.T) {
+	teaches(t, map[int]string{
+		251: "if [[ -f go.mod ]]; then", 252: "for f in *.go; do", 253: "while IFS= read -r line; do", 254: `local name="$1"`,
+	})
+}
