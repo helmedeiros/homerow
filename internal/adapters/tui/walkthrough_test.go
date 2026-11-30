@@ -249,6 +249,25 @@ func TestPlayingTheWholeGoModule(t *testing.T) {
 	}
 }
 
+func TestPlayingTheWholeShellModule(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "progress.json")
+	shell := content.Shell()
+
+	h := newHarnessWith(t, filestore.New(path))
+	for range shell.Number - 1 {
+		h.send(special(tea.KeyRight))
+	}
+	h.playModule(shell)
+
+	reopened := newHarnessWith(t, filestore.New(path))
+	if view, want := reopened.showModule(shell), moduleHeader(shell); !strings.Contains(view, want) {
+		t.Fatalf("want %q after reopening:\n%s", want, view)
+	}
+	if view := reopened.showModule(content.Go()); !strings.Contains(view, "Module 8 · Go  0% · 0 stars") {
+		t.Fatalf("go should be untouched:\n%s", view)
+	}
+}
+
 func TestWalkingTheWholeCourseAndReopeningTheProgressFile(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "progress.json")
 	course := content.Course()
