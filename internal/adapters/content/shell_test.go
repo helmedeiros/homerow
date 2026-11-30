@@ -21,3 +21,9 @@ func TestShellVariablesQuotingAndFlags(t *testing.T) {
 		245: `cd "$dir" || exit 1`, 246: "set -euo pipefail",
 	})
 }
+
+func TestShellPipesRedirectsAndSubstitution(t *testing.T) {
+	teaches(t, map[int]string{
+		247: "| uniq -c |", 248: "> test.log 2>&1", 249: `"$(date +%F)"`, 250: `>> report.txt`,
+	})
+}
