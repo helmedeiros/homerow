@@ -27,3 +27,10 @@ func TestSQLJoinsGroupByAndHaving(t *testing.T) {
 		265: "JOIN users u ON u.id = o.user_id;", 266: "LEFT JOIN orders o", 267: "GROUP BY country;", 268: "HAVING COUNT(*) > 5",
 	})
 }
+
+func TestSQLInsertUpdateDeleteAndCreateTable(t *testing.T) {
+	teaches(t, map[int]string{
+		269: "VALUES ('go'), ('sql'), ('shell');", 270: "SET active = false", 271: "BEGIN;\nUPDATE accounts",
+		272: "id SERIAL PRIMARY KEY,",
+	})
+}
