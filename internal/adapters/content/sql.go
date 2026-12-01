@@ -34,6 +34,23 @@ func sqlLessons() []curriculum.Lesson {
 			"Filters, sorting and limits together. LIKE matches a pattern, where % stands for any run of characters.",
 			"SELECT name, email\nFROM users\nWHERE email LIKE '%@example.com'\nORDER BY name\nLIMIT 20;",
 		),
+		code(265, "Inner joins",
+			"JOIN pairs rows from two tables on a condition and keeps only the pairs that match. Short aliases keep long queries readable.",
+			"SELECT o.id, u.name\nFROM orders o\nJOIN users u ON u.id = o.user_id;",
+		),
+		code(266, "Left joins",
+			"LEFT JOIN keeps every row from the first table, with NULL where the second has no match. It is how you find what is missing.",
+			"SELECT u.name\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nWHERE o.id IS NULL;",
+		),
+		code(267, "GROUP BY",
+			"GROUP BY folds the rows that share a value into one. COUNT, SUM, AVG, MIN and MAX then work on each group.",
+			"SELECT country, COUNT(*)\nFROM users\nGROUP BY country;",
+			"SELECT user_id, SUM(total) AS spent\nFROM orders\nGROUP BY user_id;",
+		),
+		code(268, "HAVING",
+			"WHERE filters rows before they are grouped, and HAVING filters the groups after. Use HAVING for a condition on COUNT or SUM.",
+			"SELECT user_id, COUNT(*) AS n\nFROM orders\nGROUP BY user_id\nHAVING COUNT(*) > 5\nORDER BY n DESC;",
+		),
 	}
 }
 

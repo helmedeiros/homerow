@@ -21,3 +21,9 @@ func TestSQLSelectWhereOrderAndLimit(t *testing.T) {
 		263: "ORDER BY score DESC\nLIMIT 10;", 264: "LIKE '%@example.com'",
 	})
 }
+
+func TestSQLJoinsGroupByAndHaving(t *testing.T) {
+	teaches(t, map[int]string{
+		265: "JOIN users u ON u.id = o.user_id;", 266: "LEFT JOIN orders o", 267: "GROUP BY country;", 268: "HAVING COUNT(*) > 5",
+	})
+}
