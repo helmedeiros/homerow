@@ -268,6 +268,25 @@ func TestPlayingTheWholeShellModule(t *testing.T) {
 	}
 }
 
+func TestPlayingTheWholeSQLModule(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "progress.json")
+	sql := content.SQL()
+
+	h := newHarnessWith(t, filestore.New(path))
+	for range sql.Number - 1 {
+		h.send(special(tea.KeyRight))
+	}
+	h.playModule(sql)
+
+	reopened := newHarnessWith(t, filestore.New(path))
+	if view, want := reopened.showModule(sql), moduleHeader(sql); !strings.Contains(view, want) {
+		t.Fatalf("want %q after reopening:\n%s", want, view)
+	}
+	if view := reopened.showModule(content.Shell()); !strings.Contains(view, "Module 9 · Shell  0% · 0 stars") {
+		t.Fatalf("shell should be untouched:\n%s", view)
+	}
+}
+
 func TestWalkingTheWholeCourseAndReopeningTheProgressFile(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "progress.json")
 	course := content.Course()
