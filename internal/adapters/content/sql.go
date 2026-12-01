@@ -70,7 +70,25 @@ func sqlLessons() []curriculum.Lesson {
 			"CREATE TABLE gives each column a type and its rules. A primary key names each row, and NOT NULL and REFERENCES keep the data sound.",
 			"CREATE TABLE orders (\n  id SERIAL PRIMARY KEY,\n  user_id INT NOT NULL REFERENCES users (id),\n  total NUMERIC(10, 2) DEFAULT 0,\n  created_at TIMESTAMP DEFAULT now()\n);",
 		),
+		code(273, "WITH",
+			"WITH names a query so the next one can read it like a table. It turns one long query into steps you read from top to bottom.",
+			"WITH recent AS (\n  SELECT user_id\n  FROM orders\n  WHERE created_at > now() - interval '7 days'\n)\nSELECT user_id, COUNT(*)\nFROM recent\nGROUP BY user_id;",
+		),
+		code(274, "Window functions",
+			"A window function works across related rows without folding them into one. OVER says which rows, PARTITION BY splits them and ORDER BY sorts them.",
+			"SELECT name, score,\n  RANK() OVER (ORDER BY score DESC) AS place\nFROM players;",
+			"SELECT user_id, total,\n  SUM(total) OVER (PARTITION BY user_id)\nFROM orders;",
+		),
+		vocabulary(balloons(275, "Play: SQL words", ""), sqlWords...),
+		{Number: 276, Title: "Dynamic practice", Kind: curriculum.Dynamic, Keys: []rune(allMarks), GoalWPM: codeGoal},
 	}
+}
+
+var sqlWords = []string{
+	"SELECT", "FROM", "WHERE", "JOIN", "LEFT", "ON", "GROUP", "ORDER", "BY",
+	"HAVING", "LIMIT", "INSERT", "INTO", "VALUES", "UPDATE", "SET", "DELETE",
+	"CREATE", "TABLE", "WITH", "AS", "AND", "OR", "NOT", "NULL", "IN", "LIKE",
+	"DESC", "COUNT(*)", "SUM(total)", "BEGIN;", "COMMIT;", "'%'", "u.id",
 }
 
 var sqlPages = []string{

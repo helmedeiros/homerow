@@ -34,3 +34,17 @@ func TestSQLInsertUpdateDeleteAndCreateTable(t *testing.T) {
 		272: "id SERIAL PRIMARY KEY,",
 	})
 }
+
+func TestSQLWithAndWindowFunctionsThenPlayAndDynamic(t *testing.T) {
+	teaches(t, map[int]string{
+		273: "WITH recent AS (", 274: "OVER (PARTITION BY user_id)",
+	})
+	play, _, _ := content.Course().Lesson(275)
+	if play.Kind != curriculum.Play || play.Game != curriculum.BalloonWords || len(play.Vocabulary) == 0 {
+		t.Fatalf("lesson 275 = %v %v %v", play.Kind, play.Game, play.Vocabulary)
+	}
+	dynamic, m, _ := content.Course().Lesson(276)
+	if dynamic.Kind != curriculum.Dynamic || m.Title != "SQL" || m.Lessons[len(m.Lessons)-1].Number != 276 {
+		t.Fatalf("lesson 276 = %v in %q", dynamic.Kind, m.Title)
+	}
+}
