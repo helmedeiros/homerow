@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/helmedeiros/homerow/internal/adapters/memstore"
 	"github.com/helmedeiros/homerow/internal/app"
@@ -66,5 +67,42 @@ func TestKeyNamesSpellOutTheBlankKeys(t *testing.T) {
 		if got := keyName(key); got != want {
 			t.Errorf("keyName(%q) = %q, want %q", key, got, want)
 		}
+	}
+}
+
+func TestStatsShowsTheTrendOverRecentSessions(t *testing.T) {
+	store := memstore.New()
+	board := progress.NewBoard(nil)
+	day := func(d int) time.Time { return time.Date(2026, 12, d, 9, 0, 0, 0, time.UTC) }
+	board.Log(progress.Attempt{Lesson: 2, At: day(1), WPM: 12, Accuracy: 92})
+	board.Log(progress.Attempt{Lesson: 2, At: day(3), WPM: 15.5, Accuracy: 95})
+	board.Log(progress.Attempt{Lesson: 3, At: day(3), WPM: 16.5, Accuracy: 97})
+	_ = store.Save(board)
+	var out bytes.Buffer
+
+	if err := printStats(app.NewTrainer(twoModuleCourse(), store, func() uint64 { return 1 }), &out); err != nil {
+		t.Fatal(err)
+	}
+
+	want := "\nRecent sessions\n\n" +
+		"2026-12-01      1 attempt     12.0 wpm   92.0%\n" +
+		"2026-12-03      2 attempts    16.0 wpm   96.0%\n" +
+		"Trend                         +4.0 wpm   +4.0%\n"
+	if !strings.HasSuffix(out.String(), want) {
+		t.Fatalf("got:\n%s\nwant suffix:\n%s", out.String(), want)
+	}
+}
+
+func TestOneSessionHasNoTrendYet(t *testing.T) {
+	store := memstore.New()
+	board := progress.NewBoard(nil)
+	board.Log(progress.Attempt{Lesson: 2, At: time.Date(2026, 12, 1, 9, 0, 0, 0, time.UTC), WPM: 12, Accuracy: 92})
+	_ = store.Save(board)
+	var out bytes.Buffer
+
+	_ = printStats(app.NewTrainer(twoModuleCourse(), store, func() uint64 { return 1 }), &out)
+
+	if !strings.HasSuffix(out.String(), "attempt     12.0 wpm   92.0%\n") || strings.Contains(out.String(), "Trend") {
+		t.Fatalf("got:\n%s", out.String())
 	}
 }

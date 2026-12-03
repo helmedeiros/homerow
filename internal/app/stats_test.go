@@ -3,6 +3,7 @@ package app_test
 import (
 	"errors"
 	"testing"
+	"time"
 
 	"github.com/helmedeiros/homerow/internal/app"
 	"github.com/helmedeiros/homerow/internal/domain/progress"
@@ -57,5 +58,23 @@ func TestStatsReportAStoreThatFails(t *testing.T) {
 
 	if _, err := trainer.Stats(); !errors.Is(err, errDisk) {
 		t.Fatalf("err = %v", err)
+	}
+}
+
+func TestStatsShowTheRecentSessions(t *testing.T) {
+	store := &memoryStore{}
+	start := time.Date(2026, 11, 20, 9, 0, 0, 0, time.UTC)
+	for d := range 9 {
+		store.history = append(store.history, progress.Attempt{Lesson: 3, At: start.AddDate(0, 0, d), WPM: float64(10 + d), Accuracy: 90})
+	}
+	trainer := app.NewTrainer(courseCatalog{twoModules()}, store, fixedSeed)
+
+	s, err := trainer.Stats()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(s.Sessions) != 7 || s.Sessions[0].Day != "2026-11-22" || s.Sessions[6].WPM != 18 {
+		t.Fatalf("sessions = %+v", s.Sessions)
 	}
 }

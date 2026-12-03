@@ -24,7 +24,26 @@ func printStats(trainer *app.Trainer, out io.Writer) error {
 	if heat := heatMap(s.Mistakes); heat != "" {
 		_, _ = fmt.Fprintf(out, "\nMisses by key\n\n%s", heat)
 	}
+	printSessions(out, s.Sessions)
 	return nil
+}
+
+func printSessions(out io.Writer, sessions []progress.Session) {
+	if len(sessions) == 0 {
+		return
+	}
+	_, _ = fmt.Fprint(out, "\nRecent sessions\n\n")
+	for _, s := range sessions {
+		attempts := "attempts"
+		if s.Attempts == 1 {
+			attempts = "attempt"
+		}
+		_, _ = fmt.Fprintf(out, "%-14s %2d %-8s %7.1f wpm %6.1f%%\n", s.Day, s.Attempts, attempts, s.WPM, s.Accuracy)
+	}
+	if len(sessions) > 1 {
+		first, last := sessions[0], sessions[len(sessions)-1]
+		_, _ = fmt.Fprintf(out, "%-26s %+7.1f wpm %+6.1f%%\n", "Trend", last.WPM-first.WPM, last.Accuracy-first.Accuracy)
+	}
 }
 
 func printSummary(out io.Writer, title string, s progress.Summary) {

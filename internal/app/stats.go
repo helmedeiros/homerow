@@ -6,7 +6,10 @@ import (
 	"github.com/helmedeiros/homerow/internal/domain/progress"
 )
 
-const weakestShown = 5
+const (
+	weakestShown  = 5
+	sessionsShown = 7
+)
 
 type ModuleStats struct {
 	Number  int
@@ -19,6 +22,7 @@ type Stats struct {
 	Total    progress.Summary
 	Weakest  []progress.Miss
 	Mistakes map[rune]int
+	Sessions []progress.Session
 }
 
 func (t *Trainer) Stats() (Stats, error) {
@@ -39,5 +43,6 @@ func (t *Trainer) Stats() (Stats, error) {
 	s.Total = board.Summary(all)
 	s.Weakest = board.MostMissed(weakestShown)
 	s.Mistakes = board.Mistakes()
+	s.Sessions = progress.Sessions(board.History(), sessionsShown)
 	return s, nil
 }
