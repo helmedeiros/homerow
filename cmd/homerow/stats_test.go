@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"strings"
 	"testing"
 
 	"github.com/helmedeiros/homerow/internal/adapters/memstore"
@@ -41,8 +42,9 @@ func TestStatsPrintsAModuleTableAndTheWeakestKeys(t *testing.T) {
 		"Home Row       2/2         4      18.2     96.5%\n" +
 		"Top Row        0/1         0         —         —\n" +
 		"All            2/3         4      18.2     96.5%\n\n" +
-		"Weakest keys   j 3 · space 1\n"
-	if out.String() != want {
+		"Weakest keys   j 3 · space 1\n\n" +
+		"Misses by key\n\n"
+	if !strings.HasPrefix(out.String(), want) || !strings.Contains(out.String(), "    · · · · · · █ · · · ·\n") {
 		t.Fatalf("got:\n%s\nwant:\n%s", out.String(), want)
 	}
 }

@@ -21,6 +21,9 @@ func printStats(trainer *app.Trainer, out io.Writer) error {
 	}
 	printSummary(out, "All", s.Total)
 	_, _ = fmt.Fprintf(out, "\nWeakest keys   %s\n", weakest(s.Weakest))
+	if heat := heatMap(s.Mistakes); heat != "" {
+		_, _ = fmt.Fprintf(out, "\nMisses by key\n\n%s", heat)
+	}
 	return nil
 }
 
