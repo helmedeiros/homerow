@@ -24,6 +24,7 @@ const usage = `usage: homerow [--data FILE] [command]
 commands:
   (none)    open the typing tutor
   lessons   list the lessons and your progress
+  stats     show your progress, speed and weakest keys
   reset     erase your progress and start over
   version   print the version
 
@@ -50,6 +51,8 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 		return withTrainer(*data, errOut, func(t *app.Trainer) error { return play(t, in, out) })
 	case "lessons":
 		return withTrainer(*data, errOut, func(t *app.Trainer) error { return listLessons(t, out) })
+	case "stats":
+		return withTrainer(*data, errOut, func(t *app.Trainer) error { return printStats(t, out) })
 	case "reset":
 		return withTrainer(*data, errOut, func(t *app.Trainer) error { return confirmReset(t, in, out) })
 	case "version":
