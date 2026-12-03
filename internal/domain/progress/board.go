@@ -65,3 +65,22 @@ func (b *Board) Weakest(keys []rune, n int) []rune {
 	slices.SortStableFunc(missed, func(x, y rune) int { return b.mistakes[y] - b.mistakes[x] })
 	return missed[:min(n, len(missed))]
 }
+
+type Miss struct {
+	Key   rune
+	Count int
+}
+
+func (b *Board) MostMissed(n int) []Miss {
+	misses := make([]Miss, 0, len(b.mistakes))
+	for key, count := range b.mistakes {
+		misses = append(misses, Miss{Key: key, Count: count})
+	}
+	slices.SortFunc(misses, func(x, y Miss) int {
+		if x.Count != y.Count {
+			return y.Count - x.Count
+		}
+		return int(x.Key - y.Key)
+	})
+	return misses[:min(n, len(misses))]
+}
