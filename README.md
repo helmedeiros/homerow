@@ -60,6 +60,7 @@ make build && ./bin/homerow
 ```sh
 homerow                  # open the tutor
 homerow lessons          # list the lessons and your progress
+homerow stats            # your progress, speed, weakest keys and trend
 homerow reset            # erase your progress (asks first)
 homerow version
 homerow --data FILE ...  # use another progress file
@@ -117,10 +118,18 @@ Accuracy earns up to four stars: 80% for one, 88% for two, 94% for three and
 lesson passes with at least one star; intro and new-key lessons pass by
 finishing them. Your best result for each lesson is kept.
 
+### Stats
+
+`homerow stats` shows, for each module, the lessons done, the stars, your best
+speed and your average accuracy. Below the table come the keys you miss most,
+a keyboard map shaded by misses (`·` none, `░ ▒ ▓ █` more and more) and your
+last seven days of practice, with the change in speed and accuracy from the
+first of them to the last.
+
 ## Progress
 
-Progress, including how often you miss each key, is saved as JSON in the
-first of:
+Progress, including how often you miss each key and a dated history of your
+scored attempts, is saved as JSON in the first of:
 
 1. the `--data FILE` flag
 2. the `HOMEROW_DATA` environment variable
