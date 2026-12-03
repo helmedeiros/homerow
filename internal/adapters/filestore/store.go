@@ -8,11 +8,12 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"time"
 
 	"github.com/helmedeiros/homerow/internal/domain/progress"
 )
 
-const formatVersion = 2
+const formatVersion = 3
 
 var ErrCorrupt = errors.New("progress file is corrupt")
 
@@ -28,6 +29,14 @@ type document struct {
 	Version  int               `json:"version"`
 	Lessons  map[string]record `json:"lessons"`
 	Mistakes map[string]int    `json:"mistakes,omitempty"`
+	History  []attempt         `json:"history,omitempty"`
+}
+
+type attempt struct {
+	Lesson   int       `json:"lesson"`
+	At       time.Time `json:"at"`
+	WPM      float64   `json:"wpm"`
+	Accuracy float64   `json:"accuracy"`
 }
 
 type record struct {
@@ -66,6 +75,9 @@ func (s *Store) Load() (*progress.Board, error) {
 		return nil, err
 	}
 	board.AddMistakes(mistakes)
+	for _, a := range doc.History {
+		board.Log(progress.Attempt(a))
+	}
 	return board, nil
 }
 
@@ -88,6 +100,9 @@ func (s *Store) Save(b *progress.Board) error {
 	}
 	for key, n := range b.Mistakes() {
 		doc.Mistakes[string(key)] = n
+	}
+	for _, a := range b.History() {
+		doc.History = append(doc.History, attempt(a))
 	}
 	raw, err := json.MarshalIndent(doc, "", "  ")
 	if err != nil {

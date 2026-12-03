@@ -2,6 +2,7 @@ package storetest
 
 import (
 	"testing"
+	"time"
 
 	"github.com/helmedeiros/homerow/internal/app"
 	"github.com/helmedeiros/homerow/internal/domain/progress"
@@ -50,6 +51,37 @@ func Contract(t *testing.T, open func(t *testing.T) app.ProgressStore) {
 	})
 
 	t.Run("keeps mistakes per key", func(t *testing.T) { keepsMistakes(t, open(t)) })
+	t.Run("keeps the history of attempts", func(t *testing.T) { keepsHistory(t, open(t)) })
+}
+
+func keepsHistory(t *testing.T, store app.ProgressStore) {
+	t.Helper()
+	board := progress.NewBoard(nil)
+	at := time.Date(2026, 12, 3, 9, 30, 0, 0, time.UTC)
+	want := []progress.Attempt{
+		{Lesson: 3, At: at, WPM: 12.5, Accuracy: 96},
+		{Lesson: 6, At: at.Add(time.Minute), WPM: 15, Accuracy: 91.25},
+	}
+	for _, a := range want {
+		board.Log(a)
+	}
+	if err := store.Save(board); err != nil {
+		t.Fatal(err)
+	}
+
+	loaded, err := store.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := loaded.History()
+	if len(got) != len(want) {
+		t.Fatalf("history = %+v, want %+v", got, want)
+	}
+	for i := range want {
+		if got[i].Lesson != want[i].Lesson || !got[i].At.Equal(want[i].At) || got[i].WPM != want[i].WPM || got[i].Accuracy != want[i].Accuracy {
+			t.Fatalf("history = %+v, want %+v", got, want)
+		}
+	}
 }
 
 func keepsMistakes(t *testing.T, store app.ProgressStore) {

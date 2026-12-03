@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/helmedeiros/homerow/internal/adapters/filestore"
 	"github.com/helmedeiros/homerow/internal/app"
@@ -37,7 +38,7 @@ func TestFileIsReadableJSON(t *testing.T) {
 	_ = filestore.New(path).Save(progress.NewBoard(map[int]progress.Entry{2: {Completed: true}}))
 
 	raw, _ := os.ReadFile(path)
-	if !strings.Contains(string(raw), `"version": 2`) || !strings.Contains(string(raw), `"2": {`) {
+	if !strings.Contains(string(raw), `"version": 3`) || !strings.Contains(string(raw), `"2": {`) {
 		t.Fatalf("file = %s", raw)
 	}
 }
@@ -141,9 +142,34 @@ func TestVersionOneFilesStillLoad(t *testing.T) {
 	}
 }
 
+func TestVersionTwoFilesLoadWithAnEmptyHistory(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "progress.json")
+	_ = os.WriteFile(path, []byte(`{"version":2,"lessons":{"4":{"completed":true,"stars":3}},"mistakes":{"f":2}}`), 0o600)
+
+	board, err := filestore.New(path).Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if board.Entry(4).Stars != 3 || board.Mistakes()['f'] != 2 || len(board.History()) != 0 {
+		t.Fatalf("entry = %+v, mistakes = %v, history = %v", board.Entry(4), board.Mistakes(), board.History())
+	}
+}
+
+func TestHistoryIsStoredWithDates(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "progress.json")
+	board := progress.NewBoard(nil)
+	board.Log(progress.Attempt{Lesson: 3, At: time.Date(2026, 12, 3, 9, 30, 0, 0, time.UTC), WPM: 12.5, Accuracy: 96})
+	_ = filestore.New(path).Save(board)
+
+	raw, _ := os.ReadFile(path)
+	if !strings.Contains(string(raw), `"at": "2026-12-03T09:30:00Z"`) || !strings.Contains(string(raw), `"lesson": 3`) {
+		t.Fatalf("file = %s", raw)
+	}
+}
+
 func TestNewerFilesAndBadMistakeKeysAreCorrupt(t *testing.T) {
 	for name, raw := range map[string]string{
-		"newer version": `{"version":3,"lessons":{}}`,
+		"newer version": `{"version":4,"lessons":{}}`,
 		"long key":      `{"version":2,"lessons":{},"mistakes":{"fj":1}}`,
 	} {
 		path := filepath.Join(t.TempDir(), "progress.json")
