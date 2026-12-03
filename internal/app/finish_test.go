@@ -2,9 +2,12 @@ package app_test
 
 import (
 	"errors"
+	"slices"
 	"testing"
+	"time"
 
 	"github.com/helmedeiros/homerow/internal/app"
+	"github.com/helmedeiros/homerow/internal/domain/progress"
 	"github.com/helmedeiros/homerow/internal/domain/scoring"
 )
 
@@ -90,5 +93,19 @@ func TestNextLessonCrossesIntoTheNextModule(t *testing.T) {
 	}
 	if _, err := trainer.Start(6); err != nil {
 		t.Fatalf("Start(6) = %v", err)
+	}
+}
+
+func TestScoredAttemptsAreLoggedWithTheTime(t *testing.T) {
+	store := &memoryStore{}
+	at := time.Date(2026, 12, 3, 9, 30, 0, 0, time.UTC)
+	trainer := app.NewTrainer(fixedCatalog{sampleModule()}, store, fixedSeed).WithClock(func() time.Time { return at })
+
+	_, _ = trainer.Finish(1, scoring.Result{})
+	_, _ = trainer.Finish(3, scoring.Result{Accuracy: 60, WPM: 30})
+
+	want := []progress.Attempt{{Lesson: 3, At: at, WPM: 30, Accuracy: 60}}
+	if !slices.Equal(store.history, want) {
+		t.Fatalf("history = %+v, want %+v", store.history, want)
 	}
 }

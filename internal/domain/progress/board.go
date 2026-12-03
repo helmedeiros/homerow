@@ -15,6 +15,7 @@ type Entry struct {
 type Board struct {
 	entries  map[int]Entry
 	mistakes map[rune]int
+	history  []Attempt
 }
 
 func NewBoard(entries map[int]Entry) *Board {

@@ -36,6 +36,9 @@ func (t *Trainer) Finish(number int, result scoring.Result) (Outcome, error) {
 		Accuracy:  result.Accuracy,
 	})
 	board.AddMistakes(result.Mistakes)
+	if out.Scored {
+		board.Log(progress.Attempt{Lesson: number, At: t.now(), WPM: result.WPM, Accuracy: result.Accuracy})
+	}
 	if err := t.store.Save(board); err != nil {
 		return Outcome{}, fmt.Errorf("saving progress: %w", err)
 	}

@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/helmedeiros/homerow/internal/domain/curriculum"
 	"github.com/helmedeiros/homerow/internal/domain/progress"
@@ -11,10 +12,16 @@ type Trainer struct {
 	catalog Catalog
 	store   ProgressStore
 	seeds   SeedSource
+	now     func() time.Time
 }
 
 func NewTrainer(catalog Catalog, store ProgressStore, seeds SeedSource) *Trainer {
-	return &Trainer{catalog: catalog, store: store, seeds: seeds}
+	return &Trainer{catalog: catalog, store: store, seeds: seeds, now: time.Now}
+}
+
+func (t *Trainer) WithClock(now func() time.Time) *Trainer {
+	t.now = now
+	return t
 }
 
 type Card struct {

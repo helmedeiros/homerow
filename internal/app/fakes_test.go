@@ -29,6 +29,7 @@ func twoModules() curriculum.Course {
 type memoryStore struct {
 	entries  map[int]progress.Entry
 	mistakes map[rune]int
+	history  []progress.Attempt
 	saves    int
 	failing  error
 }
@@ -39,6 +40,9 @@ func (s *memoryStore) Load() (*progress.Board, error) {
 	}
 	board := progress.NewBoard(s.entries)
 	board.AddMistakes(s.mistakes)
+	for _, a := range s.history {
+		board.Log(a)
+	}
 	return board, nil
 }
 
@@ -49,6 +53,7 @@ func (s *memoryStore) Save(b *progress.Board) error {
 	s.saves++
 	s.entries = b.Entries()
 	s.mistakes = b.Mistakes()
+	s.history = b.History()
 	return nil
 }
 
