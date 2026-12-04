@@ -1,0 +1,495 @@
+{
+  "version": 3,
+  "lessons": {
+    "1": {
+      "completed": true,
+      "stars": 0,
+      "wpm": 0,
+      "accuracy": 0
+    },
+    "2": {
+      "completed": true,
+      "stars": 0,
+      "wpm": 0,
+      "accuracy": 0
+    },
+    "3": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 20.4,
+      "accuracy": 93.8
+    },
+    "4": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 19.2,
+      "accuracy": 96.5
+    },
+    "5": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 23.9,
+      "accuracy": 95.6
+    },
+    "6": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 26.1,
+      "accuracy": 91.5
+    },
+    "7": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 24.9,
+      "accuracy": 91.3
+    },
+    "8": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 19.5,
+      "accuracy": 91.6
+    },
+    "9": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 31.2,
+      "accuracy": 94.6
+    },
+    "10": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 21.6,
+      "accuracy": 92.1
+    },
+    "11": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 33.2,
+      "accuracy": 96.3
+    },
+    "12": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 24.3,
+      "accuracy": 95.9
+    },
+    "13": {
+      "completed": true,
+      "stars": 4,
+      "wpm": 26.9,
+      "accuracy": 99.3
+    },
+    "14": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 24.7,
+      "accuracy": 92.1
+    },
+    "15": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 27.1,
+      "accuracy": 95.6
+    },
+    "16": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 28.9,
+      "accuracy": 95.8
+    },
+    "17": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 27.1,
+      "accuracy": 91.9
+    },
+    "18": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 19.6,
+      "accuracy": 92.6
+    },
+    "19": {
+      "completed": true,
+      "stars": 4,
+      "wpm": 27.9,
+      "accuracy": 97.1
+    },
+    "20": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 26.5,
+      "accuracy": 95.2
+    },
+    "21": {
+      "completed": true,
+      "stars": 5,
+      "wpm": 27.4,
+      "accuracy": 97.6
+    },
+    "22": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 22.8,
+      "accuracy": 94.9
+    },
+    "23": {
+      "completed": true,
+      "stars": 4,
+      "wpm": 19.3,
+      "accuracy": 97.8
+    },
+    "24": {
+      "completed": true,
+      "stars": 0,
+      "wpm": 0,
+      "accuracy": 0
+    },
+    "25": {
+      "completed": true,
+      "stars": 0,
+      "wpm": 0,
+      "accuracy": 0
+    },
+    "26": {
+      "completed": true,
+      "stars": 0,
+      "wpm": 0,
+      "accuracy": 0
+    },
+    "27": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 25.9,
+      "accuracy": 93.6
+    },
+    "28": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 25.2,
+      "accuracy": 93.9
+    },
+    "29": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 19.2,
+      "accuracy": 96.2
+    },
+    "30": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 20.6,
+      "accuracy": 95.4
+    },
+    "31": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 32.9,
+      "accuracy": 93.9
+    },
+    "32": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 33.4,
+      "accuracy": 94.6
+    },
+    "33": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 26.9,
+      "accuracy": 91.7
+    },
+    "34": {
+      "completed": true,
+      "stars": 5,
+      "wpm": 23.4,
+      "accuracy": 97.7
+    },
+    "35": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 25.9,
+      "accuracy": 94.0
+    },
+    "36": {
+      "completed": true,
+      "stars": 4,
+      "wpm": 31.4,
+      "accuracy": 97.8
+    },
+    "37": {
+      "completed": true,
+      "stars": 5,
+      "wpm": 29.2,
+      "accuracy": 99.0
+    },
+    "38": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 29.7,
+      "accuracy": 91.6
+    },
+    "39": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 27.2,
+      "accuracy": 93.6
+    },
+    "40": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 25.1,
+      "accuracy": 96.8
+    },
+    "41": {
+      "completed": true,
+      "stars": 5,
+      "wpm": 18.4,
+      "accuracy": 97.1
+    },
+    "42": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 20.7,
+      "accuracy": 94.9
+    },
+    "43": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 18.9,
+      "accuracy": 92.0
+    },
+    "44": {
+      "completed": true,
+      "stars": 4,
+      "wpm": 29.8,
+      "accuracy": 97.5
+    },
+    "45": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 32.7,
+      "accuracy": 94.4
+    },
+    "46": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 20.7,
+      "accuracy": 95.2
+    },
+    "47": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 22.4,
+      "accuracy": 94.4
+    },
+    "48": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 24.9,
+      "accuracy": 92.2
+    },
+    "49": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 29.3,
+      "accuracy": 95.7
+    },
+    "50": {
+      "completed": true,
+      "stars": 5,
+      "wpm": 33.3,
+      "accuracy": 99.4
+    },
+    "51": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 20.8,
+      "accuracy": 92.3
+    },
+    "52": {
+      "completed": true,
+      "stars": 0,
+      "wpm": 0,
+      "accuracy": 0
+    },
+    "53": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 21.7,
+      "accuracy": 93.0
+    },
+    "54": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 27.4,
+      "accuracy": 95.1
+    },
+    "55": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 18.1,
+      "accuracy": 93.2
+    },
+    "56": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 23.9,
+      "accuracy": 94.6
+    },
+    "57": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 33.2,
+      "accuracy": 95.8
+    },
+    "58": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 26.2,
+      "accuracy": 96.9
+    },
+    "59": {
+      "completed": true,
+      "stars": 3,
+      "wpm": 28.8,
+      "accuracy": 96.2
+    },
+    "60": {
+      "completed": true,
+      "stars": 2,
+      "wpm": 32.4,
+      "accuracy": 91.5
+    }
+  },
+  "mistakes": {
+    "f": 3,
+    "j": 2,
+    "r": 9,
+    "u": 6,
+    "t": 11,
+    "y": 7,
+    "b": 14,
+    "n": 5,
+    "v": 8,
+    "q": 4,
+    "p": 6,
+    ";": 3,
+    ",": 4,
+    ".": 2,
+    "x": 5,
+    "z": 3,
+    "c": 2,
+    "m": 1
+  },
+  "history": [
+    {
+      "lesson": 40,
+      "at": "2026-11-25T18:10:00Z",
+      "wpm": 19.8,
+      "accuracy": 92.8
+    },
+    {
+      "lesson": 41,
+      "at": "2026-11-25T19:17:00Z",
+      "wpm": 19.8,
+      "accuracy": 92.3
+    },
+    {
+      "lesson": 42,
+      "at": "2026-11-25T20:24:00Z",
+      "wpm": 19.0,
+      "accuracy": 91.9
+    },
+    {
+      "lesson": 43,
+      "at": "2026-11-26T18:10:00Z",
+      "wpm": 20.8,
+      "accuracy": 92.6
+    },
+    {
+      "lesson": 44,
+      "at": "2026-11-26T19:17:00Z",
+      "wpm": 19.6,
+      "accuracy": 92.8
+    },
+    {
+      "lesson": 45,
+      "at": "2026-11-26T20:24:00Z",
+      "wpm": 19.8,
+      "accuracy": 92.9
+    },
+    {
+      "lesson": 46,
+      "at": "2026-11-27T18:10:00Z",
+      "wpm": 20.2,
+      "accuracy": 93.4
+    },
+    {
+      "lesson": 47,
+      "at": "2026-11-27T19:17:00Z",
+      "wpm": 20.4,
+      "accuracy": 93.5
+    },
+    {
+      "lesson": 48,
+      "at": "2026-11-27T20:24:00Z",
+      "wpm": 20.8,
+      "accuracy": 93.4
+    },
+    {
+      "lesson": 49,
+      "at": "2026-11-28T18:10:00Z",
+      "wpm": 23.5,
+      "accuracy": 94.7
+    },
+    {
+      "lesson": 50,
+      "at": "2026-11-28T19:17:00Z",
+      "wpm": 22.1,
+      "accuracy": 94.3
+    },
+    {
+      "lesson": 51,
+      "at": "2026-11-28T20:24:00Z",
+      "wpm": 22.5,
+      "accuracy": 94.4
+    },
+    {
+      "lesson": 52,
+      "at": "2026-11-29T18:10:00Z",
+      "wpm": 23.2,
+      "accuracy": 95.6
+    },
+    {
+      "lesson": 53,
+      "at": "2026-11-29T19:17:00Z",
+      "wpm": 25.0,
+      "accuracy": 95.2
+    },
+    {
+      "lesson": 54,
+      "at": "2026-11-29T20:24:00Z",
+      "wpm": 24.0,
+      "accuracy": 94.7
+    },
+    {
+      "lesson": 55,
+      "at": "2026-11-30T18:10:00Z",
+      "wpm": 24.5,
+      "accuracy": 95.9
+    },
+    {
+      "lesson": 56,
+      "at": "2026-11-30T19:17:00Z",
+      "wpm": 24.8,
+      "accuracy": 96.5
+    },
+    {
+      "lesson": 57,
+      "at": "2026-11-30T20:24:00Z",
+      "wpm": 24.6,
+      "accuracy": 95.5
+    }
+  ]
+}

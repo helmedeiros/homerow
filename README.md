@@ -39,6 +39,10 @@ Earn stars, then catch falling letters.
 
 Code lessons: enter ends each line, and the indentation is typed for you.
 
+![Module table, heat map of misses and trend](docs/demo/stats.gif)
+
+`homerow stats` shows your progress, the keys you miss and your trend.
+
 ## Install
 
 With Homebrew on macOS or Linux:
