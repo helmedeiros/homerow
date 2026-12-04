@@ -35,6 +35,10 @@ Mistakes turn red; backspace fixes them in yellow.
 
 Earn stars, then catch falling letters.
 
+![Typing a Go function in a code lesson](docs/demo/code.gif)
+
+Code lessons: enter ends each line, and the indentation is typed for you.
+
 ## Install
 
 With Homebrew on macOS or Linux:
