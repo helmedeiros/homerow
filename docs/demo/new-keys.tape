@@ -21,6 +21,8 @@ Sleep 2.5s
 Type "f"
 Sleep 2.5s
 Type "j"
+Sleep 2.5s
+Type " "
 Sleep 2s
 Hide
 Escape
