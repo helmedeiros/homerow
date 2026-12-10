@@ -14,10 +14,14 @@ type Outcome struct {
 	Scored   bool
 	Passed   bool
 	Improved bool
+	Practice bool
 	Next     int
 }
 
 func (t *Trainer) Finish(number int, result scoring.Result) (Outcome, error) {
+	if number == PracticeLesson {
+		return t.finishPractice(result)
+	}
 	lesson, err := t.lesson(number)
 	if err != nil {
 		return Outcome{}, err
@@ -51,4 +55,17 @@ func grade(lesson curriculum.Lesson, result scoring.Result) Outcome {
 	}
 	stars := scoring.Stars(result, lesson.GoalWPM)
 	return Outcome{Result: result, Stars: stars, Scored: true, Passed: scoring.Passed(stars)}
+}
+
+func (t *Trainer) finishPractice(result scoring.Result) (Outcome, error) {
+	board, err := t.store.Load()
+	if err != nil {
+		return Outcome{}, fmt.Errorf("loading progress: %w", err)
+	}
+	board.AddMistakes(result.Mistakes)
+	board.Log(progress.Attempt{Lesson: PracticeLesson, At: t.now(), WPM: result.WPM, Accuracy: result.Accuracy})
+	if err := t.store.Save(board); err != nil {
+		return Outcome{}, fmt.Errorf("saving progress: %w", err)
+	}
+	return Outcome{Result: result, Passed: true, Practice: true}, nil
 }
