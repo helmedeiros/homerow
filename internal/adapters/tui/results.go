@@ -57,6 +57,9 @@ func (r resultsScreen) View() string {
 	if r.outcome.Scored {
 		b.WriteString(r.scoreLines())
 	}
+	if r.outcome.Practice {
+		fmt.Fprintf(&b, "speed %.0f wpm   accuracy %.0f%%\n\n", r.outcome.Result.WPM, r.outcome.Result.Accuracy)
+	}
 	b.WriteString(mutedStyle.Render(r.help()))
 	return b.String()
 }
@@ -76,6 +79,8 @@ func (r resultsScreen) scoreLines() string {
 
 func (r resultsScreen) help() string {
 	switch {
+	case r.outcome.Practice:
+		return "enter done · r again"
 	case !r.outcome.Passed:
 		return "enter try again · esc lessons"
 	case r.outcome.Next == 0:

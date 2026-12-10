@@ -34,11 +34,13 @@ func (o Options) ticker() ticker {
 }
 
 type Model struct {
-	trainer Trainer
-	opts    Options
-	current screen
-	run     *lessonRun
-	err     error
+	trainer  Trainer
+	opts     Options
+	current  screen
+	run      *lessonRun
+	practice *app.Plan
+	initCmd  tea.Cmd
+	err      error
 }
 
 type lessonRun struct {
@@ -57,15 +59,30 @@ func New(trainer Trainer, opts Options) (Model, error) {
 	return m, nil
 }
 
-func (m Model) Init() tea.Cmd { return nil }
+func NewPractice(trainer Trainer, plan app.Plan, opts Options) Model {
+	m := Model{trainer: trainer, opts: opts, practice: &plan, run: &lessonRun{plan: plan}}
+	next, cmd := m.enterStep()
+	started := next.(Model)
+	started.initCmd = cmd
+	return started
+}
+
+func (m Model) Init() tea.Cmd { return m.initCmd }
 
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case startLessonMsg:
+		if m.practice != nil {
+			m.run = &lessonRun{plan: *m.practice}
+			return m.enterStep()
+		}
 		return m.start(msg.number)
 	case stepDoneMsg:
 		return m.stepDone(msg)
 	case leaveLessonMsg:
+		if m.practice != nil {
+			return m, tea.Quit
+		}
 		return m.showMap()
 	}
 	next, cmd := m.current.Update(msg)
@@ -192,7 +209,11 @@ func (m Model) header() string {
 	total := len(m.run.plan.Steps)
 	done := min(m.run.step, total)
 	dots := accentStyle.Render(strings.Repeat("●", done)) + mutedStyle.Render(strings.Repeat("○", total-done))
-	return fmt.Sprintf("%s  %s", titleStyle.Render(fmt.Sprintf("Lesson %d · %s", lesson.Number, lesson.Title)), dots)
+	title := fmt.Sprintf("Lesson %d · %s", lesson.Number, lesson.Title)
+	if m.practice != nil {
+		title = "Practice · " + lesson.Title
+	}
+	return fmt.Sprintf("%s  %s", titleStyle.Render(title), dots)
 }
 
 func (m Model) mapFocus() int {
