@@ -20,11 +20,13 @@ import (
 var version = "dev"
 
 const usage = `usage: homerow [--data FILE] [command]
+       homerow [--data FILE] practice FILE
 
 commands:
   (none)    open the typing tutor
   lessons   list the lessons and your progress
   stats     show your progress, speed and weakest keys
+  practice  type any file (or - for stdin) as a code drill
   reset     erase your progress and start over
   version   print the version
 
@@ -51,6 +53,12 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 		return withTrainer(*data, errOut, func(t *app.Trainer) error { return play(t, in, out) })
 	case "lessons":
 		return withTrainer(*data, errOut, func(t *app.Trainer) error { return listLessons(t, out) })
+	case "practice":
+		if flags.NArg() != 2 {
+			flags.Usage()
+			return 2
+		}
+		return withTrainer(*data, errOut, func(t *app.Trainer) error { return practice(t, flags.Arg(1), in, out) })
 	case "stats":
 		return withTrainer(*data, errOut, func(t *app.Trainer) error { return printStats(t, out) })
 	case "reset":
@@ -77,7 +85,11 @@ func withTrainer(data string, errOut io.Writer, use func(*app.Trainer) error) in
 }
 
 func newModel(trainer *app.Trainer) (tui.Model, error) {
-	return tui.New(trainer, tui.Options{Now: time.Now, Seed: rand.Uint64})
+	return tui.New(trainer, tuiOptions())
+}
+
+func tuiOptions() tui.Options {
+	return tui.Options{Now: time.Now, Seed: rand.Uint64}
 }
 
 func play(trainer *app.Trainer, in io.Reader, out io.Writer) error {
