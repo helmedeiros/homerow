@@ -44,3 +44,33 @@ func TestAPracticeLessonDrillsEachBlockAsCode(t *testing.T) {
 		t.Fatalf("steps = %+v", steps)
 	}
 }
+
+func TestCheckPracticeFindsWhatTheDrillCannotTake(t *testing.T) {
+	text := "ok := true\nname := \"José\"\n\t" + strings.Repeat("x", curriculum.CodeWidth-3) + "\n\t" + strings.Repeat("y", curriculum.CodeWidth-4)
+
+	got := curriculum.CheckPractice(text)
+
+	want := []string{
+		`line 2, column 13: "é" cannot be typed`,
+		"line 3 is wider than 48 columns",
+	}
+	if len(got) != len(want) {
+		t.Fatalf("problems = %v", got)
+	}
+	for i := range want {
+		if got[i].Error() != want[i] {
+			t.Errorf("problem %d = %q, want %q", i, got[i].Error(), want[i])
+		}
+	}
+}
+
+func TestCheckPracticeNeedsSomethingToType(t *testing.T) {
+	got := curriculum.CheckPractice(" \n\t\n")
+
+	if len(got) != 1 || got[0].Error() != "there is nothing to type" {
+		t.Fatalf("problems = %v", got)
+	}
+	if got := curriculum.CheckPractice("fine"); len(got) != 0 {
+		t.Fatalf("problems = %v", got)
+	}
+}
