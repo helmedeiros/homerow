@@ -69,6 +69,7 @@ make build && ./bin/homerow
 homerow                  # open the tutor
 homerow lessons          # list the lessons and your progress
 homerow stats            # your progress, speed, weakest keys and trend
+homerow practice FILE    # type any file as a code drill (- for stdin)
 homerow reset            # erase your progress (asks first)
 homerow version
 homerow --data FILE ...  # use another progress file
@@ -125,6 +126,16 @@ Accuracy earns up to four stars: 80% for one, 88% for two, 94% for three and
 97% for four. The fifth star needs four stars and the lesson's speed goal. A
 lesson passes with at least one star; intro and new-key lessons pass by
 finishing them. Your best result for each lesson is kept.
+
+### Practice your own text
+
+`homerow practice main.go` turns any file into a code drill. Each block of
+lines between blank lines is one drill, cut at 12 lines; enter ends each line
+and the indentation is typed for you. A practice run earns no stars, but its
+mistakes count towards your weakest keys and dynamic practice, and its speed
+and accuracy count in your trend. Characters the keyboard cannot type, and
+lines wider than 48 columns, are listed with their line and column before
+anything starts.
 
 ### Stats
 
