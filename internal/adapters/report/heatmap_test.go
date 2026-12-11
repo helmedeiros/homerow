@@ -1,4 +1,4 @@
-package main
+package report
 
 import (
 	"strings"
@@ -6,7 +6,7 @@ import (
 )
 
 func TestHeatMapShadesEachKeyByItsMisses(t *testing.T) {
-	got := heatMap(map[rune]int{'f': 8, 'F': 0, 'J': 4, 'd': 1, '?': 2, '~': 6, ' ': 8, '\n': 3})
+	got := HeatMap(map[rune]int{'f': 8, 'F': 0, 'J': 4, 'd': 1, '?': 2, '~': 6, ' ': 8, '\n': 3})
 
 	want := strings.Join([]string{
 		"` 1 2 3 4 5 6 7 8 9 0 - =",
@@ -26,7 +26,15 @@ func TestHeatMapShadesEachKeyByItsMisses(t *testing.T) {
 }
 
 func TestHeatMapIsEmptyWithoutMisses(t *testing.T) {
-	if got := heatMap(map[rune]int{'f': 0}); got != "" {
+	if got := HeatMap(map[rune]int{'f': 0}); got != "" {
 		t.Fatalf("got %q", got)
+	}
+}
+
+func TestKeyNamesSpellOutTheBlankKeys(t *testing.T) {
+	for key, want := range map[rune]string{' ': "space", '\t': "tab", '\n': "enter", 'q': "q", 'Q': "Q"} {
+		if got := KeyName(key); got != want {
+			t.Errorf("KeyName(%q) = %q, want %q", key, got, want)
+		}
 	}
 }

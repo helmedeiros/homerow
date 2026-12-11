@@ -1,4 +1,4 @@
-package main
+package report
 
 import (
 	"strings"
@@ -11,7 +11,7 @@ var (
 	indents = []int{0, 3, 4, 5}
 )
 
-func heatMap(mistakes map[rune]int) string {
+func HeatMap(mistakes map[rune]int) string {
 	byKey, most := map[rune]int{}, 0
 	for char, n := range mistakes {
 		key, ok := keyboard.Lookup(char)
