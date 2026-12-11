@@ -38,3 +38,15 @@ func TestKeyNamesSpellOutTheBlankKeys(t *testing.T) {
 		}
 	}
 }
+
+func TestHeatMapLetsTheCallerPaintEachKey(t *testing.T) {
+	paint := func(key rune, text string) string { return "<" + KeyName(key) + ":" + text + ">" }
+
+	got := PaintedHeatMap(map[rune]int{'f': 2, '\n': 1}, paint)
+
+	for _, want := range []string{"<f:f>", "<f:█>", "<g:·>", "<space:space ·>", "<enter:enter ▒>"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in:\n%s", want, got)
+		}
+	}
+}

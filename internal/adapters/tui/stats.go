@@ -39,9 +39,17 @@ func (s statsScreen) View() string {
 		left += "\n" + sessions
 	}
 	body := strings.TrimSuffix(left, "\n")
-	if heat := report.HeatMap(s.stats.Mistakes); heat != "" {
+	if heat := report.PaintedHeatMap(s.stats.Mistakes, paintHeat); heat != "" {
 		right := "\n\nMisses by key\n\n" + strings.TrimSuffix(heat, "\n")
 		body = lipgloss.JoinHorizontal(lipgloss.Top, body, statsGap, right)
 	}
 	return body + "\n\n" + mutedStyle.Render("esc back")
+}
+
+func paintHeat(key rune, text string) string {
+	style := lipgloss.NewStyle().Foreground(fingerColors[fingerOf(key)])
+	if text == "·" {
+		style = style.Faint(true)
+	}
+	return style.Render(text)
 }

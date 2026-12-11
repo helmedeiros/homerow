@@ -6,6 +6,8 @@ import (
 	"testing"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
 
 	"github.com/helmedeiros/homerow/internal/adapters/memstore"
 	"github.com/helmedeiros/homerow/internal/app"
@@ -108,5 +110,21 @@ func TestTheHeatMapSitsBesideTheTable(t *testing.T) {
 		if width := len([]rune(line)); width > 80 {
 			t.Errorf("line is %d columns wide: %q", width, line)
 		}
+	}
+}
+
+func TestTheHeatMapIsPaintedInFingerColours(t *testing.T) {
+	lipgloss.SetColorProfile(termenv.TrueColor)
+	t.Cleanup(func() { lipgloss.SetColorProfile(termenv.Ascii) })
+
+	s := statsScreen{stats: app.Stats{Mistakes: map[rune]int{'a': 1}}}
+
+	for _, want := range []string{"38;2;59;130;246m█", "38;2;239;68;68m"} {
+		if !strings.Contains(s.View(), want) {
+			t.Errorf("missing %q in %q", want, s.View())
+		}
+	}
+	if missed, clean := paintHeat('a', "█"), paintHeat('a', "·"); missed == clean || !strings.Contains(clean, "[2;") {
+		t.Errorf("a key without misses should be faint: %q", clean)
 	}
 }
