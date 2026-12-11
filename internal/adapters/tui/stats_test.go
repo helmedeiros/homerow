@@ -128,3 +128,27 @@ func TestTheHeatMapIsPaintedInFingerColours(t *testing.T) {
 		t.Errorf("a key without misses should be faint: %q", clean)
 	}
 }
+
+func TestStatsAfterALessonShowTheAttemptAndItsMisses(t *testing.T) {
+	h := newHarness(t)
+	h.send(startLessonMsg{number: 4})
+	h.send(runes("x"))
+	h.typeDrill()
+	h.send(special(tea.KeyEsc))
+
+	h.send(runes("s"))
+
+	view := h.view()
+	for _, want := range []string{"Recent sessions", " 1 attempt ", "Misses by key", "█"} {
+		if !strings.Contains(view, want) {
+			t.Errorf("stats are missing %q:\n%s", want, view)
+		}
+	}
+	if strings.Contains(view, "none yet") {
+		t.Errorf("the miss is not among the weakest keys:\n%s", view)
+	}
+	h.send(special(tea.KeyEsc))
+	if got := h.current().(mapScreen).selected(); got != 5 {
+		t.Fatalf("selected = %d, want 5", got)
+	}
+}
