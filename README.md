@@ -77,7 +77,8 @@ homerow --data FILE ...  # use another progress file
 
 | Where          | Keys                                                     |
 | -------------- | -------------------------------------------------------- |
-| Lesson list    | `↑` `↓` or `k` `j` to move, `←` `→` to switch module, `enter` to start, `q` to quit |
+| Lesson list    | `↑` `↓` or `k` `j` to move, `←` `→` to switch module, `enter` to start, `s` for stats, `q` to quit |
+| Stats          | `esc`, `s` or `q` back to the lesson list                |
 | Intro pages    | `enter`, `space` or `→` for the next page                |
 | Typing        | just type; `backspace` fixes a mistake, `esc` returns to the lesson list |
 | Games         | just type; `esc` returns to the lesson list              |
@@ -144,6 +145,9 @@ speed and your average accuracy. Below the table come the keys you miss most,
 a keyboard map shaded by misses (`·` none, `░ ▒ ▓ █` more and more) and your
 last seven days of practice, with the change in speed and accuracy from the
 first of them to the last.
+
+The same stats open inside the tutor with `s` on the lesson list, with the
+keyboard map beside the table and each key in the colour of its finger.
 
 ## Progress
 
