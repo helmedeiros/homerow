@@ -55,6 +55,8 @@ func (m mapScreen) Update(msg tea.Msg) (screen, tea.Cmd) {
 		m = m.jump(-1)
 	case "enter":
 		return m, send(startLessonMsg{number: m.selected()})
+	case "s":
+		return m, send(showStatsMsg{back: m})
 	case "q", "esc", "ctrl+c":
 		return m, tea.Quit
 	}
@@ -125,7 +127,7 @@ func (m mapScreen) View() string {
 	if bottom < section.Last {
 		b.WriteString(mutedStyle.Render("     ↓ more") + "\n")
 	}
-	b.WriteString("\n" + mutedStyle.Render("↑/↓ choose · ←/→ module · enter start · q quit"))
+	b.WriteString("\n" + mutedStyle.Render("↑/↓ choose · ←/→ module · enter start · s stats · q quit"))
 	return b.String()
 }
 

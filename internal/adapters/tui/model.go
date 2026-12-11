@@ -18,6 +18,7 @@ type Trainer interface {
 	Overview() (app.Overview, error)
 	Start(number int) (app.Plan, error)
 	Finish(number int, result scoring.Result) (app.Outcome, error)
+	Stats() (app.Stats, error)
 }
 
 type Options struct {
@@ -79,6 +80,8 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m.start(msg.number)
 	case stepDoneMsg:
 		return m.stepDone(msg)
+	case showStatsMsg:
+		return m.showStats(msg.back)
 	case leaveLessonMsg:
 		if m.practice != nil {
 			return m, tea.Quit
@@ -189,6 +192,15 @@ func (m Model) showMap() (tea.Model, tea.Cmd) {
 		return m, nil
 	}
 	m.current = newMapScreen(overview).focus(focus)
+	return m, nil
+}
+
+func (m Model) showStats(back mapScreen) (tea.Model, tea.Cmd) {
+	stats, err := m.trainer.Stats()
+	m.err = err
+	if err == nil {
+		m.current = statsScreen{back: back, stats: stats}
+	}
 	return m, nil
 }
 
